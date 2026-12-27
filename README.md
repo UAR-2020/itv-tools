@@ -40,6 +40,7 @@ Generation of reports on video archive volume and duration (retention depth), al
 
 a toolkit comprising utilities for management and backup, creating and distributing configuration copies, connecting video archives from a failover server to domain servers for viewing, and collecting and displaying specialized statistics
 
+![alt text](https://github.com/UAR-2020/itv-tools/blob/main/web.png?raw=true)
 
 # RU
 ввод и вывод из эксплуатации резервного/подменного сервера взамен неисправного/обслуживаемого без прерывания работоспособности остальной части серверов домена в автоматическом или ручном режиме
