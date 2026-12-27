@@ -62,7 +62,7 @@ a toolkit comprising utilities for management and backup, creating and distribut
 
 # Добро пожаловать на обсуждения!  /  Welcome to discussions!  
 
-https://github.com/UAR-2020/Ready_Easy_Local_AI/discussions
+https://github.com/UAR-2020/itv-tools/discussions
 
 To copy configurations, it is recommended to use the RU version of the documentation (download manual)
 
