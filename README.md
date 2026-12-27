@@ -1,6 +1,18 @@
 # Intellect-X (AxxonNext) spare server, stream ISCSI-Target/Client video archives and pull web-statistics / Резервный сервер Интеллект-X (AxxonNext), потоковая передача видеоархивов (iSCSI-Target/Client) и получение веб-статистики
-[![Ru](https://img.shields.io/badge/Lang-Ru-red.svg)](https://raw.githubusercontent.com/UAR-2020/itv-tools/main/itv-tools.ru.pdf){:target="_blank"}
-[![En](https://img.shields.io/badge/Lang-En-blue.svg)](https://raw.githubusercontent.com/UAR-2020/itv-tools/main/itv-tools.en.pdf){:target="_blank"}
+<p align="center">
+  <b>Выберите РУКОВОДСТВО с вашей версией языкового оформления</b><br>
+  <i>Select the MANUAL with your version of the language design</i>
+</p>
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/UAR-2020/itv-tools/main/itv-tools.ru.pdf" target="_blank">
+    <img src="https://img.shields.io/badge/Lang-Ru-red.svg" alt="Ru">
+  </a>
+  &nbsp;&nbsp;
+  <a href="https://raw.githubusercontent.com/UAR-2020/itv-tools/main/itv-tools.en.pdf" target="_blank">
+    <img src="https://img.shields.io/badge/Lang-En-blue.svg" alt="En">
+  </a>
+</p>
 
 Выберите РУКОВОДСТВО с вашей версией языкового оформления [Lang|Ru]  /  Select the MANUAL with your version of the language design [Lang|En]  
 
