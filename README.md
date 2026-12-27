@@ -53,7 +53,7 @@ a toolkit comprising utilities for management and backup, creating and distribut
 
 инструментальный сборник утилит управления и резервирования, создания и распространения копий конфигураций, подключения видеоархивов подменного сервера для просмотра к серверам домена, сбора и отображения специализированной статистики
 
-![alt text](https://github.com/UAR-2020/Ready_Easy_Local_AI/blob/main/Easy_local_AI.png?raw=true)
+![alt text](https://github.com/UAR-2020/itv-tools/menu.png?raw=true)
 
   
 
