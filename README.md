@@ -14,7 +14,6 @@
   </a>
 </p>
 
-Выберите РУКОВОДСТВО с вашей версией языкового оформления [Lang|Ru]  /  Select the MANUAL with your version of the language design [Lang|En]  
 ![alt text](https://github.com/UAR-2020/itv-tools/blob/main/menu.png?raw=true)
 + For AxxonNext, ask an AI online to translate the source material—including the program path and service name—into your language. Intellect-X is a separate branch of AxxonNext that shares the same programs and libraries / Для AxxonNext попросите ИИ в Интернет перевести исходник на ваш язык, путь к программе и имя службы. Интеллект-Х это отделившаяся ветвь AxxonNext с теми же программами и библиотеками
 ![alt text](https://github.com/UAR-2020/itv-tools/blob/main/cams.png?raw=true)
