@@ -18,6 +18,7 @@
 
 + For AxxonNext, ask an AI online to translate the source material—including the program path and service name—into your language. Intellect-X is a separate branch of AxxonNext that shares the same programs and libraries / Для AxxonNext попросите ИИ в Интернет перевести исходник на ваш язык, путь к программе и имя службы. Интеллект-Х это отделившаяся ветвь AxxonNext с теми же программами и библиотеками
 + Tested on Astra Linux 1.7.6 (Debian 10) OS and> / Тестировалось в ОС Astra Linux 1.7.6  (Debian 10) и>
+![alt text](https://github.com/UAR-2020/itv-tools/blob/main/cams.png?raw=true)
 ---
 
 # Backup/substitute server for the one being served
@@ -54,8 +55,6 @@ a toolkit comprising utilities for management and backup, creating and distribut
 инструментальный сборник утилит управления и резервирования, создания и распространения копий конфигураций, подключения видеоархивов подменного сервера для просмотра к серверам домена, сбора и отображения специализированной статистики
 
 ![alt text](https://github.com/UAR-2020/itv-tools/blob/main/menu.png?raw=true)
-
-  
 
 ---
 
