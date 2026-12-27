@@ -64,9 +64,7 @@ a toolkit comprising utilities for management and backup, creating and distribut
 
 https://github.com/UAR-2020/itv-tools/discussions
 
-To copy configurations, it is recommended to use the RU version of the documentation (download manual)
 
-Для для копирования конфигураций рекомендуется использовать RU версию документации (скачайте мануал)
 
 
 
