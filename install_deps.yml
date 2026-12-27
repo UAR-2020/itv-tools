@@ -1,0 +1,31 @@
+---
+- name: Установка rsync на все узлы
+  hosts: all
+  become: true
+  tasks:
+    - name: Обновить кэш apt и установить rsync
+      apt:
+        name: rsync
+        state: present
+        update_cache: yes
+
+- name: Установка dialog, zip и expect на подменный сервер (spare)
+  hosts: targets
+  become: true
+  tasks:
+    - name: Установить утилиты для работы скрипта
+      apt:
+        name:
+          - dialog
+          - zip
+          - expect
+        state: present
+- name: Установка утилит для снятия скриншотов на АРМ
+  hosts: arms
+  become: true
+  tasks:
+    - name: Установить ImageMagick (даёт утилиту import)
+      apt:
+        name: imagemagick
+        state: present
+        update_cache: yes

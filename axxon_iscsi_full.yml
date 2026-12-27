@@ -1,0 +1,144 @@
+---
+- name: "1. Подготовка клиентов и сбор их IQN"
+  hosts: clients
+  become: yes
+  tasks:
+    - name: "Очистка старых тестовых сессий"
+      command: "iscsiadm -m node -u"
+      failed_when: false
+
+    - name: "Установка пакета open-iscsi"
+      apt:
+        name: open-iscsi
+        state: present
+        update_cache: yes
+
+    - name: "Перевод глобальной конфигурации open-iscsi в режим manual"
+      lineinfile:
+        path: /etc/iscsi/iscsid.conf
+        regexp: '^node\.startup\s*='
+        line: 'node.startup = manual'
+        state: present
+
+    - name: "Временный запуск служб инициатора для чтения IQN"
+      service:
+        name: "{{ item }}"
+        state: started
+      loop:
+        - iscsid
+        - open-iscsi
+
+    - name: "Чтение уникального имени инициатора (IQN)"
+      slurp:
+        src: /etc/iscsi/initiatorname.iscsi
+      register: initiator_file
+
+    - name: "Сохранение чистого IQN в переменную хоста"
+      set_fact:
+        client_iqn: "{{ (initiator_file.content | b64decode) | regex_search('InitiatorName=(.+)', '\\1') | first }}"
+
+- name: "2. Настройка iSCSI Target на spare по инструкции Интеллект X"
+  hosts: targets
+  become: yes
+  vars:
+    target_iqn: "iqn.2026-11.ru.local:spare.archive"
+    iscsi_volumes:
+      - name: "part1"
+        device: "/dev/sdb1"
+      - name: "part2"
+        device: "/dev/sdb2"
+
+  tasks:
+    - name: "Установка targetcli-fb"
+      apt:
+        name: targetcli-fb
+        state: present
+        update_cache: yes
+
+    - name: "Запуск службы rtslib-fb-targetctl для настройки"
+      service:
+        name: rtslib-fb-targetctl
+        state: started
+
+    - name: "Очистка старой конфигурации targetcli"
+      command: "targetcli clearconfig confirm=True"
+
+    - name: "Создание блочных хранилищ part1 и part2"
+      command: "targetcli /backstores/block create name={{ item.name }} dev={{ item.device }}"
+      loop: "{{ iscsi_volumes }}"
+
+    - name: "Создание iSCSI таргета spare.archive"
+      command: "targetcli /iscsi create {{ target_iqn }}"
+
+    - name: "Привязка LUN 0 (part1) и LUN 1 (part2) к таргету"
+      command: "targetcli /iscsi/{{ target_iqn }}/tpg1/luns create /backstores/block/{{ item.name }}"
+      loop: "{{ iscsi_volumes }}"
+
+    - name: "Добавление IQN всех клиентов в ACL таргета"
+      command: "targetcli /iscsi/{{ target_iqn }}/tpg1/acls create {{ hostvars[item]['client_iqn'] }}"
+      loop: "{{ groups['clients'] }}"
+
+    - name: "Сохранение конфигурации targetcli"
+      command: "targetcli saveconfig"
+
+- name: "3. Регистрация таргета, поочередный тест и отключение служб на клиентах"
+  hosts: clients
+  become: yes
+  serial: 1
+  vars:
+    target_iqn: "iqn.2026-11.ru.local:spare.archive"
+    target_ip: "{{ hostvars['spare']['ansible_host'] }}"
+
+  tasks:
+    - name: "Удаление старой записи о таргете из базы iscsiadm"
+      command: "iscsiadm -m node -o delete"
+      failed_when: false
+
+    - name: "Обнаружение (discovery) таргета spare.archive"
+      command: "iscsiadm -m discovery -t st -p {{ target_ip }}"
+
+    - name: "Установка ручного режима (manual) для таргета"
+      command: "iscsiadm -m node -T {{ target_iqn }} -p {{ target_ip }} --op update -n node.startup -v manual"
+
+    - name: "Тестовый вход (login) в iSCSI-сессию"
+      command: "iscsiadm -m node -T {{ target_iqn }} -p {{ target_ip }} --login"
+      register: login_res
+      failed_when: login_res.rc != 0 and 'already present' not in login_res.stderr
+
+    - name: "Пауза 2 секунды для определения дисков ядром"
+      pause:
+        seconds: 2
+
+    - name: "Проверка активной сессии и новых блочных устройств"
+      shell: "iscsiadm -m session && lsblk -d -o NAME,SIZE,TRAN,MODEL"
+      register: check_res
+
+    - name: "Вывод результата теста для текущего сервера"
+      debug:
+        msg: "{{ check_res.stdout_lines }}"
+
+    - name: "Выход (logout) из iSCSI-сессии"
+      command: "iscsiadm -m node -T {{ target_iqn }} -p {{ target_ip }} --logout"
+
+    - name: "Остановка и вывод из автозагрузки служб инициатора"
+      service:
+        name: "{{ item }}"
+        state: stopped
+        enabled: no
+      loop:
+        - open-iscsi
+        - iscsid
+
+- name: "4. Защита от одновременного доступа на spare"
+  hosts: targets
+  become: yes
+  tasks:
+    - name: "Вывод rtslib-fb-targetctl и intellect-x из автозагрузки и их остановка"
+      service:
+        name: "{{ item }}"
+        state: stopped
+        enabled: no
+      loop:
+        - rtslib-fb-targetctl
+        - intellect-x
+      ignore_errors: yes
