@@ -65,7 +65,8 @@ a toolkit comprising utilities for management and backup, creating and distribut
 
 https://github.com/UAR-2020/itv-tools/discussions
 
-
+The code has accumulated tasks and become incredibly long. Ideally, it should be broken down into tasks. I suggest you do this yourself
+Код оброс задачами и стал невероятно длинным. По хорошему его необходимо разбить по задачам. Предлагаю это сделать Вам самостоятельно
 
 
 
