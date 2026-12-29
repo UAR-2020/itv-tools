@@ -1,6 +1,6 @@
 ![alt text](https://github.com/UAR-2020/itv-tools/blob/main/logo.png?raw=true)
 
-# Intellect-X (AxxonNext) spare server, video archive streaming (iSCSI Target/Client) and pull web-statistics / Резервный сервер Интеллект-X (AxxonNext), трансляция видеоархивов (iSCSI-Target/Client) и получение веб-статистики
+# Intellect-X (AxxonNext/One) spare server, video archive streaming (iSCSI Target/Client) and pull web-statistics / Резервный сервер Интеллект-X (AxxonNext/One), трансляция видеоархивов (iSCSI-Target/Client) и получение веб-статистики
 <p align="center">
   <b>Выберите РУКОВОДСТВО с вашей версией языкового оформления</b><br>
   <i>Select the MANUAL with your version of the language design</i>
@@ -17,16 +17,16 @@
 </p>
 
 ![alt text](https://github.com/UAR-2020/itv-tools/blob/main/menu.png?raw=true)
-+ For AxxonNext, ask an AI online to translate the source material—including the program path and service name—into your language. Intellect-X is a separate branch of AxxonNext that shares the same programs and libraries / Для AxxonNext попросите ИИ в Интернет перевести исходник на ваш язык, путь к программе и имя службы. Интеллект-Х это отделившаяся ветвь AxxonNext с теми же программами и библиотеками
++ For AxxonNext, ask an AI online to translate the source material—including the program path and service name—into your language. Intellect-X is a separate branch of AxxonNext that shares the same programs and libraries / Для AxxonNext/One попросите ИИ в Интернет перевести исходник на ваш язык, путь к программе и имя службы. Интеллект-Х это отделившаяся ветвь AxxonNext/One с теми же программами и библиотеками
 ![alt text](https://github.com/UAR-2020/itv-tools/blob/main/cams.png?raw=true)
 + Tested on Astra Linux 1.7.6 (Debian 10) OS and> / Тестировалось в ОС Astra Linux 1.7.6  (Debian 10) и>
 ![alt text](https://github.com/UAR-2020/itv-tools/blob/main/archive.png?raw=true)
 ---
 
 # Backup/substitute server for the one being served
-  + A set of commands for control and statistics collection via a pseudo-graphic interface for Intellect-X and AxxonNext video surveillance systems
+  + A set of commands for control and statistics collection via a pseudo-graphic interface for Intellect-X and AxxonNext/One video surveillance systems
 # Резервный/подменный сервер для обслуживаемого
-  + Набор команд управления и сбора статистики через псевдографический интерфейс для систем видеонаблюдения Интеллект-Х и AxxonNext
+  + Набор команд управления и сбора статистики через псевдографический интерфейс для систем видеонаблюдения Интеллект-Х и AxxonNext/One
 
 # EN
 Commissioning and decommissioning of a standby/replacement server—to substitute for a faulty or under-maintenance unit—without interrupting the operation of the remaining servers in the domain; this can be performed either automatically or manually
